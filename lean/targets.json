@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "005122a4713d7aced76730fa44ec0b8892a79916b7eee6c798b2a571bd7ef507",
-      "source": {
-        "revision": "80dbac587121d61135035235dcf6c6dc286bf1f1",
-        "path": "README.md",
-        "sha256": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2",
-        "authors": [
-          "Amir Khamseh",
-          "Mohammad Hassan Safareh"
-        ],
-        "locator": "Section Nine, Problem Nine dot Two, first branch of the final sentence, page eight",
-        "prior_credit": "Khamseh and Safareh posed the question. Their lower bounds come from the order of the double star and the Ramsey number of the star subgraph. They prove equality when the smaller centre has one leaf and strict excess for certain balanced double stars with three colours."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist integers $t,a,b$ with $t\\ge 4$ and $1\\le a\\le b$ for which the following strict inequality holds?\n$$\nR^{t}_{t-1}(D(a,b)) > \\max\\bigl\\{R^{t}_{t-1}(K_{1,b+1}),\\,a+b+2\\bigr\\}\n$$\n\nThe first branch of the final sentence of Problem 9.2 asks the question above. The sentence reads as follows in the preprint.\n\n> Is the answer to Question 1.2 negative for $t\\geq 4$, or for $t=3$ and those $D(a,b)$ for which the star bound $R^{3}_{2}(K_{1,b+1})$ is at least $a+b+2$ (by Lemma 2.1 this requires $b\\geq 2a$)?",
@@ -36,7 +23,44 @@
           "title": "至少四色时双星染色 Ramsey 数的超额",
           "value": "此问题问在至少四色的范围内，是否存在一组颜色数和叶数，使双星 Ramsey 数同时严格超过大端星图的 Ramsey 数和双星的顶点数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "t = 4、a = b 和 n = a+b+2 都在形式题域内。a = 1 在原文定理 3.1 中已知取等。共同阶恰为树阶时，任何双星放置都覆盖全宿主。",
+        "correspondence": {
+          "conclusion": "存在参数使双星 Ramsey 数严格大于星图 Ramsey 数与双星阶的最大值。有限宿主表述要求同阶所有染色都含避色星图，同时至少有一种染色没有避色双星。",
+          "correspondence": "Target 第 4 至 8 行使用自然数、对称染色、单射和同一遗漏色，第 9 至 15 行检查双星的全部指定树边。第 16 至 18 行在同一宿主表达两个逼迫条件。逼迫随宿主阶单调，故星图在 n 处被逼迫和双星在 n 处未被逼迫等价于相应阈值一项至多 n、一项大于 n。 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L40-L66 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L206-L218",
+          "definitions": "有限简单图的边可用任意给定颜色，允许颜色未出现。定义 1.1 取每种染色都含有避色普通副本的最小宿主阶。双星有相邻的两个中心和各自的叶，较大中心连向另一个中心及其 b 片叶，构成有 b+1 片叶的星图。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2",
+          "hypotheses": "存在选取整数 t、a、b，满足 t ≥ 4 和 1 ≤ a ≤ b。Target 同时选取自然数 n，要求 n ≥ a+b+2。该阶数对所有星图染色和所选双星坏染色共用。",
+          "reviewer": "site-review-xRGZgjWME9GVAYZnpR0jor5O5Jv9l1FYPGhM0nMCDtM",
+          "scope": "审查涵盖冻结修订 1、Problem 9.2 末句首分支、定义与下界、原文已有结果、固定 trureturing 来源及随附 Lean 候选。末句三色分支、同题前两问及 Problem 9.1 各有独立题域。源码核对为静态审阅。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem3 https://arxiv.org/html/2612.18292v1#S3.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2 https://github.com/the-omega-institute/trureturing/commit/72385c6a4b0d716004d51e09cde651a7644c761c",
+          "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 在 On (t−1)-chromatic Ramsey number of double stars 的固定版 arXiv:2612.18292v1（2026 年 12 月 11 日）第 9 节第 9.2 题末句首分支，问 Question 1.2 限制于至少四色时答案是否为否。登记定位为第 8 页。第 1 节的 Question 1.2 对全部合格颜色数和叶数提出等式，其前一段给出两项下界。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 Nat、Fin、Option、Bool、和类型与 Function.Embedding。阈值等价使用经典有限多色 Ramsey 定理及限制染色。仿射证明使用素数有限域、两线相交和颜色次数计数，族的无界性使用 Nat.exists_infinite_primes。 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L11-L19 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L314-L325",
+        "domains": "t、a、b 在给定正整数范围内无上界。n 是自然数宿主阶，顶点为 Fin n，颜色为 Fin t。每个放置表示普通子图，遗漏色作用于一份副本的所有树边。",
+        "evidence": {
+          "audit_sha256": "25efa3833e45f4f91617f92dd600ce9ca7247f0cc3157053e6e8606fed943e81",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2c21fac6f8c4351bc1d36036300001e74cee40c13e4a448f39dcd49aaf16087"
+        },
+        "nonvacuity": "取 t = 4、a = 59、b = 60、n = 121。任意四色染色在任取中心处有至少 90 条边避开某个颜色，足以取 61 片叶。仿射平面染色让每条避开指定色的中心边都有该色公共邻点，阻止全部覆盖宿主的避色双星。",
+        "preparer": "site-publication-80dbac587121d61135035235dcf6c6dc286bf1f1",
+        "reviewer": "site-review-xRGZgjWME9GVAYZnpR0jor5O5Jv9l1FYPGhM0nMCDtM",
+        "source_sha256": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2",
+        "target_digest": "005122a4713d7aced76730fa44ec0b8892a79916b7eee6c798b2a571bd7ef507"
+      },
+      "source": {
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section Nine, Problem Nine dot Two, first branch of the final sentence, page eight",
+        "path": "README.md",
+        "prior_credit": "Khamseh and Safareh posed the question. Their lower bounds come from the order of the double star and the Ramsey number of the star subgraph. They prove equality when the smaller centre has one leaf and strict excess for certain balanced double stars with three colours.",
+        "revision": "80dbac587121d61135035235dcf6c6dc286bf1f1",
+        "sha256": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2"
+      },
+      "state": "ready",
+      "target_digest": "005122a4713d7aced76730fa44ec0b8892a79916b7eee6c798b2a571bd7ef507"
     }
   }
 }

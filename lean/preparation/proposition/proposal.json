@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist integers $t,a,b$",
+      "id": "existential-parameters",
+      "lean_fragment": "∃ (t a b n : Nat),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $t\\ge 4$ and $1\\le a\\le b$",
+      "id": "palette-and-leaf-bounds",
+      "lean_fragment": "4 ≤ t ∧ 1 ≤ a ∧ a ≤ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $t$-colouring assigns each edge a colour from $\\{1,\\ldots,t\\}$ and may leave some colours unused.",
+      "id": "edge-colouring",
+      "lean_fragment": "let Coloring := { color : Fin n → Fin n → Fin t // ∀ x y, color x y = color y x }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A copy of a graph is an ordinary subgraph and may have additional edges among the image vertices in the host.",
+      "id": "ordinary-copy",
+      "lean_fragment": "place : (Bool ⊕ (Fin a ⊕ Fin b)) ↪ Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose edges omit at least one colour.",
+      "id": "single-omitted-colour",
+      "lean_fragment": "∃ (omitted : Fin t) (place : Option (Fin (b + 1)) ↪ Fin n),\n        ∀ leaf : Fin (b + 1), color.val (place none) (place (some leaf)) ≠ omitted",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $t$-colouring of the complete graph $K_n$ contains a copy of $G$ whose edges omit at least one colour.",
+      "id": "universal-star-forcing",
+      "lean_fragment": "(∀ color : Coloring, hasStar color)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The double star $D(a,b)$ consists of two adjacent centres with $a$ leaves attached to one and $b$ to the other.",
+      "id": "double-star-edges",
+      "lean_fragment": "let smallCenter := place (Sum.inl false)\n        let largeCenter := place (Sum.inl true)\n        color.val smallCenter largeCenter ≠ omitted ∧\n          (∀ leaf : Fin a, color.val smallCenter (place (Sum.inr (Sum.inl leaf))) ≠ omitted) ∧\n          (∀ leaf : Fin b, color.val largeCenter (place (Sum.inr (Sum.inr leaf))) ≠ omitted)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R^{t}_{t-1}(D(a,b)) > \\max\\bigl\\{R^{t}_{t-1}(K_{1,b+1}),\\,a+b+2\\bigr\\}",
+      "id": "strict-ramsey-excess",
+      "lean_fragment": "a + b + 2 ≤ n ∧\n      (∀ color : Coloring, hasStar color) ∧\n      (∃ color : Coloring, ¬ hasDoubleStar color)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-80dbac587121d61135035235dcf6c6dc286bf1f1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement compares the two trees at a single complete graph order. The supplied proof candidate specialises the affine construction to four colours and the affine plane of order eleven. Every colouring has the required star. In the affine colouring, whenever the centre edge avoids a colour, some vertex is joined to both centres in that colour and cannot serve as a leaf in a spanning copy that avoids it.",
+      "credit": "Amir Khamseh and Mohammad Hassan Safareh posed the question, recorded the two lower bounds, proved equality when the smaller centre has one leaf, and gave counterexamples for balanced double stars with three colours. The affine construction and the stronger family of counterexamples come from the trureturing contributors.",
+      "motivation": "A double star needs enough vertices for the whole tree and enough neighbours at its larger centre to form the corresponding star. The paper asks whether those two lower bounds can both fall short once four or more colours are available.",
+      "statement": "Do there exist integers $t,a,b$ with $t\\ge 4$ and $1\\le a\\le b$ for which the following strict inequality holds?\n$$\nR^{t}_{t-1}(D(a,b)) > \\max\\bigl\\{R^{t}_{t-1}(K_{1,b+1}),\\,a+b+2\\bigr\\}\n$$\n\nThe first branch of the final sentence of Problem 9.2 asks the question above. The sentence reads as follows in the preprint.\n\n> Is the answer to Question 1.2 negative for $t\\geq 4$, or for $t=3$ and those $D(a,b)$ for which the star bound $R^{3}_{2}(K_{1,b+1})$ is at least $a+b+2$ (by Lemma 2.1 this requires $b\\geq 2a$)?",
+      "title": "Chromatic Ramsey excess for double stars with at least four colours"
+    },
+    "zh": {
+      "contribution": "Lean 命题在同一完全图阶上比较两棵树。随附证明候选把仿射构造专门化为四色和十一阶仿射平面。每种染色都有所需星图。在仿射染色中，每条避开给定颜色的中心边都有一个同色公共邻点。这个顶点无法充当避开该色的双星的叶，而覆盖整个宿主的双星必须使用它。",
+      "credit": "Amir Khamseh 与 Mohammad Hassan Safareh 提出问题，给出两项下界，并证明较小中心只有一片叶时的等式和文中所列的平衡三色反例。仿射构造及更强的反例族来自 trureturing 贡献者。",
+      "motivation": "双星需要足够的顶点容纳整棵树，其较大中心也需要足够的邻点构成相应的星图。论文询问使用至少四种颜色时，双星的逼迫阶是否可能同时严格超过这两个下界。",
+      "statement": "是否存在满足 $t\\ge 4$ 和 $1\\le a\\le b$ 的整数 $t,a,b$，使下列严格不等式成立？\n$$\nR^{t}_{t-1}(D(a,b)) > \\max\\bigl\\{R^{t}_{t-1}(K_{1,b+1}),\\,a+b+2\\bigr\\}\n$$\n\n上面的题面对应第 9.2 题末句的首个分支。该句译文如下。\n\n> 当 $t\\geq 4$ 时，或者当 $t=3$ 且双星 $D(a,b)$ 的星图界 $R^{3}_{2}(K_{1,b+1})$ 至少为 $a+b+2$ 时（根据引理 2.1，这要求 $b\\geq 2a$），问题 1.2 的答案是否定的吗？",
+      "title": "至少四色时双星染色 Ramsey 数的超额"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-005057-246C-DoubleStarChromaticRamseyExcessWithAtLeastFourColors",
+  "review_scope": {
+    "boundary_cases": "t = 4、a = b 和 n = a+b+2 都在形式题域内。a = 1 在原文定理 3.1 中已知取等。共同阶恰为树阶时，任何双星放置都覆盖全宿主。",
+    "correspondence": {
+      "conclusion": "存在参数使双星 Ramsey 数严格大于星图 Ramsey 数与双星阶的最大值。有限宿主表述要求同阶所有染色都含避色星图，同时至少有一种染色没有避色双星。",
+      "correspondence": "Target 第 4 至 8 行使用自然数、对称染色、单射和同一遗漏色，第 9 至 15 行检查双星的全部指定树边。第 16 至 18 行在同一宿主表达两个逼迫条件。逼迫随宿主阶单调，故星图在 n 处被逼迫和双星在 n 处未被逼迫等价于相应阈值一项至多 n、一项大于 n。 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L40-L66 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L206-L218",
+      "definitions": "有限简单图的边可用任意给定颜色，允许颜色未出现。定义 1.1 取每种染色都含有避色普通副本的最小宿主阶。双星有相邻的两个中心和各自的叶，较大中心连向另一个中心及其 b 片叶，构成有 b+1 片叶的星图。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2",
+      "hypotheses": "存在选取整数 t、a、b，满足 t ≥ 4 和 1 ≤ a ≤ b。Target 同时选取自然数 n，要求 n ≥ a+b+2。该阶数对所有星图染色和所选双星坏染色共用。",
+      "reviewer": "site-review-xRGZgjWME9GVAYZnpR0jor5O5Jv9l1FYPGhM0nMCDtM",
+      "scope": "审查涵盖冻结修订 1、Problem 9.2 末句首分支、定义与下界、原文已有结果、固定 trureturing 来源及随附 Lean 候选。末句三色分支、同题前两问及 Problem 9.1 各有独立题域。源码核对为静态审阅。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem3 https://arxiv.org/html/2612.18292v1#S3.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2 https://github.com/the-omega-institute/trureturing/commit/72385c6a4b0d716004d51e09cde651a7644c761c",
+      "source_statement": "Amir Khamseh 与 Mohammad Hassan Safareh 在 On (t−1)-chromatic Ramsey number of double stars 的固定版 arXiv:2612.18292v1（2026 年 12 月 11 日）第 9 节第 9.2 题末句首分支，问 Question 1.2 限制于至少四色时答案是否为否。登记定位为第 8 页。第 1 节的 Question 1.2 对全部合格颜色数和叶数提出等式，其前一段给出两项下界。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Nat、Fin、Option、Bool、和类型与 Function.Embedding。阈值等价使用经典有限多色 Ramsey 定理及限制染色。仿射证明使用素数有限域、两线相交和颜色次数计数，族的无界性使用 Nat.exists_infinite_primes。 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L11-L19 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L314-L325",
+    "domains": "t、a、b 在给定正整数范围内无上界。n 是自然数宿主阶，顶点为 Fin n，颜色为 Fin t。每个放置表示普通子图，遗漏色作用于一份副本的所有树边。",
+    "nonvacuity": "取 t = 4、a = 59、b = 60、n = 121。任意四色染色在任取中心处有至少 90 条边避开某个颜色，足以取 61 片叶。仿射平面染色让每条避开指定色的中心边都有该色公共邻点，阻止全部覆盖宿主的避色双星。",
+    "preparer": "site-publication-80dbac587121d61135035235dcf6c6dc286bf1f1",
+    "reviewer": "site-review-xRGZgjWME9GVAYZnpR0jor5O5Jv9l1FYPGhM0nMCDtM",
+    "source_sha256": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2",
+    "target_digest": "005122a4713d7aced76730fa44ec0b8892a79916b7eee6c798b2a571bd7ef507"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amir Khamseh",
+      "Mohammad Hassan Safareh"
+    ],
+    "locator": "Section Nine, Problem Nine dot Two, first branch of the final sentence, page eight",
+    "path": "README.md",
+    "prior_credit": "Khamseh and Safareh posed the question. Their lower bounds come from the order of the double star and the Ramsey number of the star subgraph. They prove equality when the smaller centre has one leaf and strict excess for certain balanced double stars with three colours.",
+    "revision": "80dbac587121d61135035235dcf6c6dc286bf1f1",
+    "sha256": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2"
+  },
+  "source_digest": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2",
+  "sources": {
+    "README.md": {
+      "sha256": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (t a b n : Nat),\n    let Coloring := { color : Fin n → Fin n → Fin t // ∀ x y, color x y = color y x }\n    let hasStar (color : Coloring) : Prop :=\n      ∃ (omitted : Fin t) (place : Option (Fin (b + 1)) ↪ Fin n),\n        ∀ leaf : Fin (b + 1), color.val (place none) (place (some leaf)) ≠ omitted\n    let hasDoubleStar (color : Coloring) : Prop :=\n      ∃ (omitted : Fin t) (place : (Bool ⊕ (Fin a ⊕ Fin b)) ↪ Fin n),\n        let smallCenter := place (Sum.inl false)\n        let largeCenter := place (Sum.inl true)\n        color.val smallCenter largeCenter ≠ omitted ∧\n          (∀ leaf : Fin a, color.val smallCenter (place (Sum.inr (Sum.inl leaf))) ≠ omitted) ∧\n          (∀ leaf : Fin b, color.val largeCenter (place (Sum.inr (Sum.inr leaf))) ≠ omitted)\n    4 ≤ t ∧ 1 ≤ a ∧ a ≤ b ∧ a + b + 2 ≤ n ∧\n      (∀ color : Coloring, hasStar color) ∧\n      (∃ color : Coloring, ¬ hasDoubleStar color)\n",
+    "state": "preparing",
+    "target_digest": "005122a4713d7aced76730fa44ec0b8892a79916b7eee6c798b2a571bd7ef507"
+  },
+  "target_id": "proposition"
+}
