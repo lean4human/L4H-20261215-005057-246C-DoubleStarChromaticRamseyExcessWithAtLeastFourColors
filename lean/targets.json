@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-005057-246C-DoubleStarChromaticRamseyExcessWithAtLeastFourColors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "005122a4713d7aced76730fa44ec0b8892a79916b7eee6c798b2a571bd7ef507",
+      "source": {
+        "revision": "80dbac587121d61135035235dcf6c6dc286bf1f1",
+        "path": "README.md",
+        "sha256": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2",
+        "authors": [
+          "Amir Khamseh",
+          "Mohammad Hassan Safareh"
+        ],
+        "locator": "Section Nine, Problem Nine dot Two, first branch of the final sentence, page eight",
+        "prior_credit": "Khamseh and Safareh posed the question. Their lower bounds come from the order of the double star and the Ramsey number of the star subgraph. They prove equality when the smaller centre has one leaf and strict excess for certain balanced double stars with three colours."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist integers $t,a,b$ with $t\\ge 4$ and $1\\le a\\le b$ for which the following strict inequality holds?\n$$\nR^{t}_{t-1}(D(a,b)) > \\max\\bigl\\{R^{t}_{t-1}(K_{1,b+1}),\\,a+b+2\\bigr\\}\n$$\n\nThe first branch of the final sentence of Problem 9.2 asks the question above. The sentence reads as follows in the preprint.\n\n> Is the answer to Question 1.2 negative for $t\\geq 4$, or for $t=3$ and those $D(a,b)$ for which the star bound $R^{3}_{2}(K_{1,b+1})$ is at least $a+b+2$ (by Lemma 2.1 this requires $b\\geq 2a$)?",
+          "title": "Chromatic Ramsey excess for double stars with at least four colours",
+          "value": "The question asks whether at least one choice of palette size and leaf counts with four or more colours gives a double-star Ramsey number strictly above both the star Ramsey number and the order of the double star."
+        },
+        "zh": {
+          "statement": "是否存在满足 $t\\ge 4$ 和 $1\\le a\\le b$ 的整数 $t,a,b$，使下列严格不等式成立？\n$$\nR^{t}_{t-1}(D(a,b)) > \\max\\bigl\\{R^{t}_{t-1}(K_{1,b+1}),\\,a+b+2\\bigr\\}\n$$\n\n上面的题面对应第 9.2 题末句的首个分支。该句译文如下。\n\n> 当 $t\\geq 4$ 时，或者当 $t=3$ 且双星 $D(a,b)$ 的星图界 $R^{3}_{2}(K_{1,b+1})$ 至少为 $a+b+2$ 时（根据引理 2.1，这要求 $b\\geq 2a$），问题 1.2 的答案是否定的吗？",
+          "title": "至少四色时双星染色 Ramsey 数的超额",
+          "value": "此问题问在至少四色的范围内，是否存在一组颜色数和叶数，使双星 Ramsey 数同时严格超过大端星图的 Ramsey 数和双星的顶点数。"
+        }
+      }
+    }
+  }
 }
