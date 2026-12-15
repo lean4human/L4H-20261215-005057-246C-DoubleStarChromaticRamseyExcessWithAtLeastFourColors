@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "t = 4 在题域内。Problem 9.2 同句的另一分支取 t = 3 并要求星图 Ramsey 数至少为树阶。引理 2.1 给出的上界为 b+2+⌊b/2⌋，因此该要求推出 ⌊b/2⌋ ≥ a，即 b ≥ 2a。",
+      "clause": "existential-parameters",
+      "conclusion": "双星 Ramsey 数始终至少是两项下界的最大值，因此等式失败恰是严格超额。在超额时可取 n 为该最大值，从而目标增加的存在变量有见证。",
+      "definitions": "颜色数、叶数都是正整数，转成自然数保值。n 是完全图的顶点数。",
+      "dependencies": "使用全称等式的经典否定、自然数次序以及 Ramsey 阈值的存在性和单调性。",
+      "hypotheses": "参数须满足 4 ≤ t 和 1 ≤ a ≤ b，宿主还满足 a+b+2 ≤ n。两个原文下界对每组合法参数成立。",
+      "nonvacuity": "仿射构造取 t = 4、p = 11，得到 a = 59、b = 60、n = 121。",
+      "quantifiers": "将 Question 1.2 的全称等式限制在 t ≥ 4 后取否定，得到存在一组 t、a、b 使等式失败。目标再存在量化同一宿主的阶 n，放在两类染色量词之外。",
+      "scope_and_credit": "README 第 5 行与 Target 第 4 行。存在提问来自 Khamseh 和 Safareh 的第 9.2 题末句首分支。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = b 合法。a = 1 也合法，论文定理 3.1 证明这个边界的等式，所以该边界不会提供严格超额的见证。",
+      "clause": "palette-and-leaf-bounds",
+      "conclusion": "自然数上这三项的合取与原题的整数参数范围一一对应。Target 对 t 和 b 保留全部合格自然数。",
+      "definitions": "t 是颜色数，a 和 b 分别是小中心和大中心的叶数。",
+      "dependencies": "使用自然数与非负整数的标准对应及自然数次序。",
+      "hypotheses": "4 ≤ t 保证 t 正，1 ≤ a ≤ b 保证两侧叶数正。原文以相同顺序标记双星的两中心。",
+      "nonvacuity": "t = 4、a = 59、b = 60 同时满足三个限制。",
+      "quantifiers": "三个不等式同时限制每一组候选 t、a、b，且不依赖后面的染色。",
+      "scope_and_credit": "README 第 5 行与 Target 第 16 行。原文的 Question 1.2 给出叶数范围，Problem 9.2 给出本分支的颜色数下界。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/html/2612.18292v1#S3.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "常值函数及未用尽颜色的函数都属于染色域。对角线允许任意颜色。",
+      "clause": "edge-colouring",
+      "conclusion": "无向边染色可对称地写成端点函数并任选对角线颜色，反向取相异端点即恢复边染色。副本条件全由相异端点决定，因此任意对角线选择对全称和存在染色量词都无影响。",
+      "definitions": "Fin n 代表 K_n 的顶点，Fin t 的 0 至 t−1 通过加一与原文颜色集合对应。相异端点上的对称函数恰给每条无向边一个颜色。",
+      "dependencies": "使用对称函数的子类型和 Fin，项目中对应完全图的 TopEdgeLabeling。",
+      "hypotheses": "t ≥ 4 时颜色零可用于延拓。顶点单射保证任何读色的树边连接两个不同顶点。",
+      "nonvacuity": "例如全边取颜色零给出一种合法染色。仿射候选的非垂直边交换端点时斜率不变，垂直边固定取颜色零。",
+      "quantifiers": "对称性适用于所有端点。星图条件对每个这种端点函数成立，双星条件存在一个这样的函数。",
+      "scope_and_credit": "README 第 20 行与 Target 第 5 行。论文第 1 节的定义允许颜色缺席。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L57-L81",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = a+b+2 时双星单射必满射，像中仍允许任意额外边。n > a+b+2 时有宿主顶点可以留在像外。",
+      "clause": "ordinary-copy",
+      "conclusion": "把树边映入删去遗漏色的宿主图即可得到普通子图。Target 只读取指定树边的颜色，所以任何非树边的出现和颜色均可保留。",
+      "definitions": "Target 用 ↪ 表示单射。Bool 给出两个中心，后一个和类型给出互不相交的两组叶。星图也以 Option (Fin (b + 1)) 为定义域使用单射。",
+      "dependencies": "使用 Function.Embedding、有限集合基数和项目的 G.map f ≤ (χ.labelGraph c)ᶜ。",
+      "hypotheses": "所有顶点像必须两两相异。颜色检查施加于目标树的边。",
+      "nonvacuity": "在 n = 121 的单色完全图中可用任一双射实现这棵双星的普通副本，并选一个未使用颜色。完全图的其余边都还存在。",
+      "quantifiers": "对每个候选遗漏色，寻找一份把整棵目标树映入宿主的单射。",
+      "scope_and_credit": "README 第 20 行与 Target 第 7、10 至 15 行。此行的逐字片段为 Target 第 10 行。论文定义用 subgraph 和 copy。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L40-L66",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t = 4 且树边只用一种颜色时仍可选其余任意一种作为遗漏色。如果树边用齐四色，就没有遗漏色。",
+      "clause": "single-omitted-colour",
+      "conclusion": "边色集合是 Fin t 的子集，存在一个不在其中的颜色等价于该集合至多使用 t−1 种颜色。存在多个可选遗漏色同样满足命题。",
+      "definitions": "星图以 none 为中心，以 some leaf 为 b+1 个叶。所选颜色在整个树边集上缺席即为避色。",
+      "dependencies": "使用有限色集、Option 和在全称叶量词外的存在绑定。",
+      "hypotheses": "染色先固定，遗漏色和放置可随染色改变。副本使用的任何树边都须避开所选颜色。",
+      "nonvacuity": "单色宿主的每份星图可选任意一个未使用的颜色，且对所有叶边有效。",
+      "quantifiers": "每一份副本先存在量化一个颜色和一个放置，然后对该副本的所有树边检查同一个颜色。双星的 hasDoubleStar 也在全部三类边条件之外绑定 omitted。",
+      "scope_and_credit": "README 第 20 行与 Target 第 7 至 8 行，双星对应第 10 至 15 行。原文第 1 节给出避色概念。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S2.Thmtheorem1",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 n 恰为星图阈值时全称条件已成立。若 n 小于 b+2，图的阶不足以容纳任何星图。",
+      "clause": "universal-star-forcing",
+      "conclusion": "在 n = 121、t = 4 处，有一个颜色在中心至多出现 30 次，余下至少 90 条邻边，足以选出 61 片叶。引理 2.1 还给出星图阈值至多 61+1+⌊60/3⌋ = 82。一般地，这个全称条件恰等价于星图 Ramsey 数至多 n。",
+      "definitions": "定义 1.1 的 G 在此取 K_{1,b+1}。Option (Fin (b + 1)) 有 b+2 个顶点。",
+      "dependencies": "使用颜色纤维计数、鸽巢原理、有限子集枚举和逼迫随宿主阶的单调性。",
+      "hypotheses": "宿主阶 n 和双星坏染色的宿主阶相同。任取染色和一个中心，把 n−1 条邻边按颜色计数。",
+      "nonvacuity": "候选中固定中心 0 即可对所有四色染色执行计数和选叶。",
+      "quantifiers": "对固定的 t、b、n，任意染色各自存在一个遗漏色和 K_{1,b+1} 放置。",
+      "scope_and_credit": "README 第 20 行与 Target 第 17 行。定义 1.1 给出全称逼迫，引理 2.1 是论文作者的星图界。随附 Solution 第 82 至 113 行给出固定参数的端点函数证明。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S2.Thmtheorem1 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L220-L265",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当两组叶数相等时仍有两组分离的标签。仿射障碍使用 n = a+b+2，正是引理 2.2 的 e = 0 情形，条件 C4 要求颜色 c 的公共邻点数为零。",
+      "clause": "double-star-edges",
+      "conclusion": "三项同时成立等价于存在给定放置的避色双星。对仿射染色而言，若中心边避开 c，过两个中心分别取斜率 2c 和 2c+1 的直线，交于第三点。交点若等于任一中心，中心边会沿另一条指定直线而为颜色 c。交点通向两中心的边均为 c，故任何覆盖宿主的放置都无法把它用作叶。",
+      "definitions": "false 对应小中心，true 对应大中心。三项合取恰覆盖一条中心边和 a+b 条悬挂边。",
+      "dependencies": "使用 Bool、和类型及单射，构造使用有限域平面中不同斜率的两线恰交于一点。",
+      "hypotheses": "中心和各组叶的像两两不同。交换树边方向不改变颜色。",
+      "nonvacuity": "参数 59、60 对应的树有 121 个顶点及 120 条边。适用的遗漏色可分别检验中心边和两侧叶边。",
+      "quantifiers": "给定候选颜色与单射，一次检查中心边，再对左右两组叶各自全称检查。",
+      "scope_and_credit": "README 第 20 行与 Target 第 11 至 15 行。双星定义与 C4 归论文作者，仿射公共邻点构造归 trureturing 固定提交。随附 Solution 第 44 至 77、115 至 145 行给出专门化。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/html/2612.18292v1#S2.Thmtheorem2 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L183-L204",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 n 等于两项下界之一或同时等于两项。坏染色排除的是 n 处的逼迫，因此双星阈值从 n+1 起。",
+      "clause": "strict-ramsey-excess",
+      "conclusion": "从严格式取 n = max(r_S,a+b+2)。由于 n ≥ r_S，每个染色都含避色星图。由于 n < r_D，阶 n 处存在坏染色。反向从 Target 得 r_S ≤ n 且 a+b+2 ≤ n。如果 r_D ≤ n，把坏染色限制到 r_D 个顶点就会得到避色双星而矛盾。因此 r_D > n ≥ max(r_S,a+b+2)，严格不等式成立。",
+      "definitions": "设 r_S、r_D 为星图和双星的最小逼迫阶。阶数 m 逼迫某树时，任一更大宿主的染色限制到 m 个顶点便给出原宿主中的副本，故逼迫关于阶数单调。",
+      "dependencies": "使用 Ramsey 数最小值、染色拉回和单射合成。固定 Counterexample 以同一个 p 给出星图与双星两腿，并直接比较每个双星逼迫阶。",
+      "hypotheses": "普通有限多色 Ramsey 定理为每棵有限树提供一个单色副本的逼迫阶。这里 t ≥ 4，单色副本必避开另一色，所以 r_S 与 r_D 都存在。",
+      "nonvacuity": "t = 4、p = 11 时两项下界的最大值为 121，星图阈值至多 82，双星阈值至少 122。Solution 的顶层声明填入的共同阶为 121。",
+      "quantifiers": "同一 t、a、b、n 下，一项要求所有染色各有避色星图，另一项要求存在一种染色对所有遗漏色和双星放置都失败。",
+      "scope_and_credit": "README 第 7 行与 Target 第 16 至 18 行。严格式由论文的两个下界和受限等式推导，仿射比较使用项目的 forces_mono 和 Counterexample。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L206-L218 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L267-L325",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2c21fac6f8c4351bc1d36036300001e74cee40c13e4a448f39dcd49aaf16087",
+  "repository": "lean4human/L4H-20261215-005057-246C-DoubleStarChromaticRamseyExcessWithAtLeastFourColors",
+  "reviewer_operation": "site-review-xRGZgjWME9GVAYZnpR0jor5O5Jv9l1FYPGhM0nMCDtM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-005057-246C-DoubleStarChromaticRamseyExcessWithAtLeastFourColors 的冻结修订为 1。registered-context.json 和 review-envelope.json 均为 HTTP 200，后者正文与 review-context.json 一致。管理登记、冻结仓库坐标、固定源提交和 Target 摘要一致，当前冻结审查状态为 awaiting_review。README 第 1、5 至 12、16、20 行的标题、陈述、出处和假设与登记及英文登记文字逐字一致。中英登记文字与实施出版请求一致，登记翻译另含学科标签。登记与出版请求内的 Lean 字符串解码后均与 Target.lean 逐字节相等，含末尾换行。两份随附 Target 副本相同，重算摘要为 005122a4713d7aced76730fa44ec0b8892a79916b7eee6c798b2a571bd7ef507。\n\n实施件 solution-scope.md 指向的 paper.html 快照首页确认实际题名、两位作者、arXiv 版次与日期。其第 9.2 题锚点下末句在按 MathML 的 TeX 文本还原后与 README 引句逐字一致。第 1 节原文确认颜色可以未用尽、定义 1.1 取最小全称逼迫阶、双星有两个中心及 a+b+2 个顶点，并明示星图界与阶数界。Question 1.2 的全称等式限制到 t ≥ 4 后取否定，因双星阈值至少是两项下界的最大值，遂得到冻结的存在严格式。定理 1.3 给出 a=b 且 a 为 10、15 或至少 28 时的三色反例，定理 3.1 给出 a=1 时的等式。open-as-of 标的是论文日期和当时的提问。Problem 9.2 同句的三色分支以及前两问均有各自的条件。 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem2 https://arxiv.org/html/2612.18292v1#S1.Thmtheorem3 https://arxiv.org/html/2612.18292v1#S3.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S9.Thmtheorem2\n\n固定 trureturing 提交 72385c6a4b0d716004d51e09cde651a7644c761c 中的 result 对每个 t ≥ 4 给出所有合格奇素数 p 的 Counterexample，并对每个下界 M 存在同一个 p ≥ M，兼具奇素数、p ≥ 2t 和 Counterexample。每个 p 确定 a=(p²−3)/2、b=a+1 和共同宿主阶 p²。项目以两个指定斜率构造公共邻点，以度数平均得到星图，再按染色限制证明每个双星逼迫阶严格大于两项下界的最大值。归功与随附登记、档案相符。第 3.9 节已验证的是 exists_affine_labeling 的公共邻点读出，result 保留无界性及共用同一素数的来源绑定仍在档案中列为未解决。 https://github.com/the-omega-institute/trureturing/commit/72385c6a4b0d716004d51e09cde651a7644c761c https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L183-L218 https://github.com/the-omega-institute/trureturing/blob/72385c6a4b0d716004d51e09cde651a7644c761c/D5/S3/Combinatorics/Graph/BalancedDoubleStars/AffinePalette.lean#L267-L325 https://github.com/the-omega-institute/trureturing/issues/44357#issuecomment-7716651419\n\n随附 Solution.lean 第 4 至 5 行标明仿射构造来源，第 147 至 152 行以同一个 n = 121 提供两项逼迫条件。星图计数及仿射共有邻点的纸笔推导见逐条审计，独立候选的核对限于静态源码与数学接口。此前评审的 attempt-1/result.json 另用概率并集界给出 (4,100,100,202)。其四色事件上界为 81204·(15/16)²⁰⁰ < 1，因此有一种染色使任意顶点对在每个颜色中都有公共邻点。星图阈值至多 135，双星阈值至少 203。该独立论证及项目仿射构造均支持至少四色分支，文献优先性仍待确认。 https://arxiv.org/html/2612.18292v1#S2.Thmtheorem1 https://arxiv.org/html/2612.18292v1#S2.Thmtheorem2\n\n实际接纳格式以所给 remark3Item2/request.json 及同目录 response.json、after.json、disclosure.json 核对。审查 POST 返回 HTTP 200，后续状态为 submitted，披露回执 outcome 为 accepted，回执标识与响应请求标识相同。对去除 agentDisclosure 的请求正文和响应正文分别按键排序并紧凑序列化，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2 和 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，与回执两项摘要一致。本证据沿用已受理的请求主体结构、双语三项纯文本 reading、逐字摘录、supported 和 matches，并为每条摘录提供同标识的审计。",
+  "source_digest": "e69e3f62495a8dd2600fa400a454f035dda67b071f8a9ac2949c364d278086d2",
+  "target_id": "proposition"
+}
